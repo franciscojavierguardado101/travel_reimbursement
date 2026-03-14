@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Travel Reimbursement Form module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function travel_reimbursement_theme($existing, $type, $theme, $path) {
+  return [
+    'travel_reimbursement_summary' => [
+      'variables' => [
+        'traveler' => [],
+        'trips' => [],
+        'totals' => [],
+        'grand_total' => '0.00',
+      ],
+      'template' => 'travel-reimbursement-summary',
+    ],
+  ];
+}

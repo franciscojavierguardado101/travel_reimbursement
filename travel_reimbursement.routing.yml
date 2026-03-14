@@ -1,0 +1,23 @@
+travel_reimbursement.form:
+  path: '/travel-reimbursement'
+  defaults:
+    _form: '\Drupal\travel_reimbursement\Form\TravelReimbursementForm'
+    _title: 'Travel Reimbursement Form'
+  requirements:
+    _access: 'TRUE'
+
+travel_reimbursement.summary:
+  path: '/travel-reimbursement/summary'
+  defaults:
+    _controller: '\Drupal\travel_reimbursement\Controller\TravelReimbursementController::summary'
+    _title: 'Your Reimbursement Summary'
+  requirements:
+    _access: 'TRUE'
+
+travel_reimbursement.csv:
+  path: '/travel-reimbursement/download-csv'
+  defaults:
+    _controller: '\Drupal\travel_reimbursement\Controller\TravelReimbursementController::downloadCsv'
+    _title: 'Download CSV'
+  requirements:
+    _access: 'TRUE'

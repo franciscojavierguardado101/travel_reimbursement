@@ -1,0 +1,10 @@
+travel_reimbursement:
+  version: 1.x
+  css:
+    theme:
+      css/travel-reimbursement.css: {}
+  js:
+    js/travel-reimbursement.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

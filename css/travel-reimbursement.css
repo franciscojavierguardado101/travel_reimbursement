@@ -1,0 +1,426 @@
+/* ============================================================
+   TRAVEL REIMBURSEMENT — STYLES
+   Scoped to .tr-* classes only. Won't affect anything else.
+   ============================================================ */
+
+   form#travel-reimbursement-form {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+  }
+  
+  /* ── SECTIONS ─────────────────────────────────────────────── */
+  
+  .tr-section,
+  .tr-trip-fieldset,
+  .tr-expense-fieldset {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  
+  .tr-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4299e1;
+  }
+  
+  .tr-trips-wrapper {
+    margin-top: 2rem;
+  }
+  
+  .tr-trip-fieldset {
+    border-left: 4px solid #4299e1;
+  }
+  
+  .tr-expenses-wrapper {
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid #4299e1;
+  }
+  
+  .tr-expenses-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 0.75rem;
+  }
+  
+  .tr-expense-fieldset {
+    background: #f7fafc;
+    border-color: #e2e8f0;
+  }
+  
+  /* ── BUTTONS ──────────────────────────────────────────────── */
+  
+  .tr-btn-add-trip,
+  .tr-btn-add-expense {
+    background: transparent;
+    border: 2px dashed #4299e1;
+    color: #4299e1;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  
+  .tr-btn-add-trip:hover,
+  .tr-btn-add-expense:hover {
+    background: #4299e1;
+    color: #fff;
+  }
+  
+  .tr-btn-add-trip {
+    margin-top: 1rem;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .tr-btn-submit {
+    background: #4299e1 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0.85rem 2rem !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    width: 100%;
+    margin-top: 1.5rem;
+    transition: background 0.2s !important;
+  }
+  
+  .tr-btn-submit:hover {
+    background: #3182ce !important;
+  }
+  
+  /* ── SUMMARY ──────────────────────────────────────────────── */
+  
+  .tr-summary {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  
+  .tr-summary__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .tr-summary__title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #2d3748;
+  }
+  
+  .tr-btn-download {
+    background: #38a169;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  
+  .tr-btn-download:hover {
+    background: #2f855a;
+    color: #fff;
+  }
+  
+  .tr-traveler-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  
+  .tr-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .tr-info-field {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .tr-info-field--full {
+    grid-column: 1 / -1;
+  }
+  
+  .tr-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #718096;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+  
+  .tr-value {
+    font-size: 1rem;
+    color: #2d3748;
+    font-weight: 500;
+  }
+  
+  /* Totals */
+  .tr-totals-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  
+  .tr-totals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .tr-total-card {
+    background: #ebf8ff;
+    border: 1px solid #bee3f8;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  
+  .tr-total-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4a5568;
+  }
+  
+  .tr-total-amount {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #2b6cb0;
+  }
+  
+  .tr-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2b6cb0;
+    color: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+  }
+  
+  .tr-grand-total__label {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  .tr-grand-total__amount {
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+  
+  /* Trip cards */
+  .tr-trip-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  
+  .tr-trip-card__header {
+    background: #ebf8ff;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #bee3f8;
+  }
+  
+  .tr-trip-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2b6cb0;
+    margin-bottom: 0.4rem;
+  }
+  
+  .tr-trip-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #4a5568;
+  }
+  
+  /* Expenses table */
+  .tr-expenses-table-wrap {
+    overflow-x: auto;
+    padding: 1rem 1.5rem;
+  }
+  
+  .tr-expenses-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  
+  .tr-expenses-table th {
+    background: #f7fafc;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    font-weight: 600;
+    color: #4a5568;
+    border-bottom: 2px solid #e2e8f0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  
+  .tr-expenses-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #f0f4f8;
+    color: #2d3748;
+  }
+  
+  .tr-expenses-table tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .tr-amount {
+    font-weight: 700;
+    color: #2b6cb0;
+  }
+  
+  /* Badges */
+  .tr-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  
+  .tr-badge--yes { background: #c6f6d5; color: #22543d; }
+  .tr-badge--partial { background: #fefcbf; color: #744210; }
+  .tr-badge--no { background: #fed7d7; color: #742a2a; }
+  
+  /* Actions */
+  .tr-summary__actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: space-between;
+  }
+  
+  .tr-btn-back {
+    background: #e2e8f0;
+    color: #4a5568;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  
+  .tr-btn-back:hover {
+    background: #cbd5e0;
+    color: #2d3748;
+  }
+  
+  .tr-no-data {
+    text-align: center;
+    padding: 3rem;
+    color: #718096;
+    font-size: 1.1rem;
+  }
+  
+  @media (max-width: 640px) {
+    .tr-summary__header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .tr-grand-total {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+  }
+  
+  /* ── MILEAGE TRACKER ──────────────────────────────────────── */
+  
+  .tr-mileage-fieldset {
+    background: #f0fff4;
+    border: 1px solid #9ae6b4;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+  }
+  
+  .tr-mileage-result {
+    background: #c6f6d5 !important;
+    font-weight: 700 !important;
+    color: #22543d !important;
+    font-size: 1.1rem !important;
+    cursor: default;
+  }
+  
+  /* ── APPROVAL WORKFLOW ────────────────────────────────────── */
+  
+  .tr-approval-section {
+    border: 2px solid #4299e1;
+    background: #ebf8ff;
+  }
+  
+  .tr-approval-intro {
+    color: #4a5568;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  
+  .tr-signature-divider {
+    margin: 1.5rem 0 1rem;
+    border-top: 2px dashed #4299e1;
+    padding-top: 1rem;
+  }
+  
+  .tr-signature-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2b6cb0;
+    margin: 0;
+  }
+  
+  .tr-signature-input {
+    font-family: 'Georgia', serif !important;
+    font-size: 1.3rem !important;
+    font-style: italic !important;
+    color: #2b6cb0 !important;
+    border-bottom: 2px solid #2b6cb0 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding-left: 0 !important;
+  }
+  

@@ -1,0 +1,99 @@
+{#
+/**
+ * @file
+ * Template for Travel Reimbursement summary page.
+ */
+#}
+<div class="tr-summary">
+
+  <div class="tr-summary__header">
+    <h2 class="tr-summary__title">{{ 'Travel Reimbursement Request'|t }}</h2>
+    <a href="/travel-reimbursement/download-csv" class="tr-btn-download">⬇ {{ 'Download CSV'|t }}</a>
+  </div>
+
+  {# Traveler Info #}
+  <div class="tr-section tr-traveler-card">
+    <h3 class="tr-section-title">{{ 'Traveler Information'|t }}</h3>
+    <div class="tr-info-grid">
+      <div class="tr-info-field"><span class="tr-label">{{ 'Name'|t }}</span><span class="tr-value">{{ traveler.full_name }}</span></div>
+      <div class="tr-info-field"><span class="tr-label">{{ 'Employee ID'|t }}</span><span class="tr-value">{{ traveler.employee_id }}</span></div>
+      <div class="tr-info-field"><span class="tr-label">{{ 'Department'|t }}</span><span class="tr-value">{{ traveler.department }}</span></div>
+      <div class="tr-info-field"><span class="tr-label">{{ 'Manager'|t }}</span><span class="tr-value">{{ traveler.manager }}</span></div>
+      {% if traveler.trip_purpose %}
+        <div class="tr-info-field tr-info-field--full"><span class="tr-label">{{ 'Purpose'|t }}</span><span class="tr-value">{{ traveler.trip_purpose }}</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Totals by category #}
+  <div class="tr-totals-section">
+    <h3 class="tr-section-title">{{ 'Reimbursement Summary'|t }}</h3>
+    <div class="tr-totals-grid">
+      {% for type, total in totals %}
+        <div class="tr-total-card">
+          <span class="tr-total-label">{{ total.label }}</span>
+          <span class="tr-total-amount">${{ total.amount }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="tr-grand-total">
+      <span class="tr-grand-total__label">{{ 'Total Reimbursement Requested'|t }}</span>
+      <span class="tr-grand-total__amount">${{ grand_total }}</span>
+    </div>
+  </div>
+
+  {# Trips #}
+  {% for t_idx, trip in trips %}
+    <div class="tr-trip-card">
+      <div class="tr-trip-card__header">
+        <h3 class="tr-trip-card__title">{{ 'Trip'|t }} {{ t_idx + 1 }}: {{ trip.destination }}</h3>
+        <div class="tr-trip-meta">
+          <span>📅 {{ trip.start_date }} — {{ trip.end_date }}</span>
+          {% if trip.notes %}<span>📝 {{ trip.notes }}</span>{% endif %}
+        </div>
+      </div>
+
+      {% set expenses = trip.expenses_wrapper.expenses %}
+      {% if expenses %}
+        <div class="tr-expenses-table-wrap">
+          <table class="tr-expenses-table">
+            <thead>
+              <tr>
+                <th>{{ 'Type'|t }}</th>
+                <th>{{ 'Description'|t }}</th>
+                <th>{{ 'Amount'|t }}</th>
+                <th>{{ 'Date'|t }}</th>
+                <th>{{ 'Receipt #'|t }}</th>
+                <th>{{ 'Reimbursable'|t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for expense in expenses %}
+                <tr class="tr-expense-row tr-reimbursable--{{ expense.reimbursable }}">
+                  <td>{{ expense.expense_type|capitalize }}</td>
+                  <td>{{ expense.description }}</td>
+                  <td class="tr-amount">${{ expense.amount|number_format(2) }}</td>
+                  <td>{{ expense.expense_date ?: '—' }}</td>
+                  <td>{{ expense.receipt_number ?: '—' }}</td>
+                  <td>
+                    <span class="tr-badge tr-badge--{{ expense.reimbursable }}">
+                      {% if expense.reimbursable == 'yes' %}✅ Yes
+                      {% elseif expense.reimbursable == 'partial' %}⚠️ Partial
+                      {% else %}❌ No{% endif %}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="tr-summary__actions">
+    <a href="/travel-reimbursement" class="tr-btn-back">← {{ 'Start New Request'|t }}</a>
+    <a href="/travel-reimbursement/download-csv" class="tr-btn-download">⬇ {{ 'Download CSV'|t }}</a>
+  </div>
+
+</div>
